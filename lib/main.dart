@@ -48,7 +48,9 @@ class _LayarState extends State<Layar> {
   Mtb? _mtb; // model multitask: klasifikasi jenis noise
   bool _pakaiModel = false;
   bool _lihatMentah = false;
-  Map<String, dynamic>? _ujiNoise; // hasil tools/uji_level_noise.py // pratinjau: sebelum (mentah) atau sesudah dibersihkan
+  Map<String, dynamic>? _ujiNoise; // hasil tools/uji_level_noise.py
+  Map<String, Map<int, (double, double)>>? _ujiRekaman; // uji level noise pada rekaman yang dibuka
+  double? _kemajuanUji; // pratinjau: sebelum (mentah) atau sesudah dibersihkan
 
   @override
   void initState() {
@@ -91,6 +93,8 @@ class _LayarState extends State<Layar> {
   void _pasang(List<double> x, double fs, String nama, [String tambahan = '']) {
     final (y, potong) = _potong(x, fs);
     setState(() {
+      _ujiRekaman = null;
+      _kemajuanUji = null;
       _x = y;
       _fs = fs;
       _hitung();
@@ -318,47 +322,86 @@ class _LayarState extends State<Layar> {
     );
   }
 
+  Future<void> _ujiRekamanIni() async {
+    setState(() => _kemajuanUji = 0);
+    final noise = <String, List<double>>{};
+    for (final j in ['bw', 'ma', 'em']) {
+      final bd = await rootBundle.load('contoh/noise_${j}_257hz.bin');
+      noise[j] = bacaBinFloat32(bd.buffer.asUint8List(bd.offsetInBytes, bd.lengthInBytes));
+    }
+    final hasil = await ujiLevelNoise(_x, _fs, noise, kemajuan: (v) {
+      if (mounted) setState(() => _kemajuanUji = v);
+    });
+    if (mounted) {
+      setState(() {
+        _ujiRekaman = hasil;
+        _kemajuanUji = null;
+      });
+    }
+  }
+
+  Widget _tabelGalat(String judul, Color warna, List<String> level, String Function(String j, String l) nilai) {
+    const gaya = TextStyle(fontSize: 12.5, color: tinta);
+    const tebal = TextStyle(fontSize: 12.5, color: hijauGelap, fontWeight: FontWeight.w700);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const SizedBox(height: 14),
+      Text(judul, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: warna)),
+      const SizedBox(height: 6),
+      Table(children: [
+        TableRow(children: [
+          const Padding(padding: EdgeInsets.only(bottom: 6), child: Text('SNR', style: tebal)),
+          for (final j in ['BW', 'MA', 'EM']) Text(j, style: tebal, textAlign: TextAlign.center),
+        ]),
+        for (final l in level)
+          TableRow(children: [
+            Padding(padding: const EdgeInsets.symmetric(vertical: 5), child: Text('$l dB', style: gaya)),
+            for (final j in ['bw', 'ma', 'em'])
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 5),
+                child: Text(nilai(j, l), style: gaya.copyWith(color: warna), textAlign: TextAlign.center),
+              ),
+          ]),
+      ]),
+    ]);
+  }
+
   /// Pengaruh level noise terhadap galat heart rate rata-rata (bpm), tanpa vs dengan pembersihan.
   Widget _ujiLevelNoise() {
     final u = _ujiNoise!;
     final galat = u['galat_rata_abs'] as Map<String, dynamic>;
     final level = (u['level_db'] as List).map((e) => '$e').toList();
-    String sel(String j, String l, String mode) =>
-        ((galat[j][l][mode]['hr_rata'] as num).toDouble()).toStringAsFixed(1).replaceAll('.', ',');
-    const gaya = TextStyle(fontSize: 12.5, color: tinta);
-    const tebal = TextStyle(fontSize: 12.5, color: hijauGelap, fontWeight: FontWeight.w700);
+    String f(double v) => v.toStringAsFixed(1).replaceAll('.', ',');
+    const merah = Color(0xFFC62828);
+    const keterangan = TextStyle(color: redup, fontSize: 12, height: 1.4);
+    final r = _ujiRekaman;
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(28)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('Pengaruh level noise', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: hijauGelap)),
         const SizedBox(height: 4),
-        Text('Galat heart rate rata-rata (bpm) terhadap anotasi, ${(u['rekaman'] as List).length} rekaman INCART.',
-            style: const TextStyle(color: redup, fontSize: 12, height: 1.4)),
-        for (final (judul, mode, warna) in const [
-          ('Tanpa pembersihan', 'tanpa', Color(0xFFC62828)),
-          ('Setelah artefak dibuang', 'dengan', zaitun),
-        ]) ...[
-          const SizedBox(height: 14),
-          Text(judul, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: warna)),
-          const SizedBox(height: 6),
-          Table(
-            children: [
-              TableRow(children: [
-                const Padding(padding: EdgeInsets.only(bottom: 6), child: Text('SNR', style: tebal)),
-                for (final j in ['BW', 'MA', 'EM']) Text(j, style: tebal, textAlign: TextAlign.center),
-              ]),
-              for (final l in level)
-                TableRow(children: [
-                  Padding(padding: const EdgeInsets.symmetric(vertical: 5), child: Text('$l dB', style: gaya)),
-                  for (final j in ['bw', 'ma', 'em'])
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 5),
-                      child: Text(sel(j, l, mode), style: gaya.copyWith(color: warna), textAlign: TextAlign.center),
-                    ),
-                ]),
-            ],
-          ),
+        Text('Ringkasan uji ${(u['rekaman'] as List).length} rekaman INCART, tidak bergantung pada rekaman yang dipilih. '
+            'Galat heart rate rata-rata (bpm) terhadap anotasi.', style: keterangan),
+        _tabelGalat('Tanpa pembersihan', merah, level, (j, l) => f((galat[j][l]['tanpa']['hr_rata'] as num).toDouble())),
+        _tabelGalat('Setelah artefak dibuang', zaitun, level, (j, l) => f((galat[j][l]['dengan']['hr_rata'] as num).toDouble())),
+        const SizedBox(height: 20),
+        const Text('Rekaman ini', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: hijauGelap)),
+        const SizedBox(height: 4),
+        const Text('Noise BW, MA, dan EM ditambahkan ke rekaman yang sedang dibuka. Acuannya heart rate rekaman ini '
+            'tanpa noise tambahan.', style: keterangan),
+        if (r == null) ...[
+          const SizedBox(height: 10),
+          if (_kemajuanUji == null)
+            _Pil(teks: 'Uji rekaman ini', onTap: _ujiRekamanIni)
+          else
+            Row(children: [
+              Expanded(child: LinearProgressIndicator(value: _kemajuanUji, color: zaitun, backgroundColor: const Color(0xFFE6EFEA))),
+              const SizedBox(width: 10),
+              Text('${((_kemajuanUji ?? 0) * 100).round()}%', style: keterangan),
+            ]),
+        ] else ...[
+          _tabelGalat('Tanpa pembersihan', merah, level, (j, l) => f(r[j]![int.parse(l)]!.$1)),
+          _tabelGalat('Setelah artefak dibuang', zaitun, level, (j, l) => f(r[j]![int.parse(l)]!.$2)),
         ],
       ]),
     );

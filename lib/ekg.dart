@@ -584,6 +584,51 @@ class HasilAnalisis {
 /// 3. tingkat tiap segmen: lurus / ringan / parah, jenis noise dari model multitask [mtb]
 /// 4. ringan direkonstruksi decoder CDAE (bila [model] diisi), parah dibuang
 /// 5. Pan-Tompkins di bagian yang dipakai, detak jantung tanpa bagian yang dibuang
+/// Uji pengaruh level noise pada rekaman [x]: noise NSTDB (257 Hz, di-resample ke [fs]) ditempel di
+/// 3 jendela (masing-masing 10% durasi) pada SNR 10, 5, 0, -5, -10 dB. Acuan: heart rate rata-rata
+/// rekaman ini tanpa noise tambahan. Hasil per jenis dan level: (galat tanpa pembersihan, galat setelah
+/// artefak dibuang) dalam bpm.
+Future<Map<String, Map<int, (double, double)>>> ujiLevelNoise(List<double> x, double fs, Map<String, List<double>> noise257,
+    {void Function(double)? kemajuan}) async {
+  final acuan = analisis(x, fs).stat.hrRata;
+  const level = [10, 5, 0, -5, -10];
+  final n = x.length;
+  final jendela = [for (final f in [0.15, 0.45, 0.75]) ((f * n).round(), ((f + 0.1) * n).round())];
+  final out = <String, Map<int, (double, double)>>{};
+  var k = 0;
+  for (final e in noise257.entries) {
+    final nz = resample(e.value, Cdae.fs, fs);
+    out[e.key] = {};
+    for (final lv in level) {
+      final xn = [...x];
+      var pos = 0;
+      for (final (a, b) in jendela) {
+        var m = 0.0;
+        for (var i = a; i < b; i++) {
+          m += x[i];
+        }
+        m /= max(1, b - a);
+        var ps = 0.0, pn = 0.0;
+        for (var i = a; i < b; i++) {
+          final v = nz[(pos + i - a) % nz.length];
+          ps += (x[i] - m) * (x[i] - m);
+          pn += v * v;
+        }
+        final g = sqrt(ps / (pn * pow(10, lv / 10).toDouble() + 1e-12));
+        for (var i = a; i < b; i++) {
+          xn[i] += g * nz[(pos + i - a) % nz.length];
+        }
+        pos += b - a;
+      }
+      final h = analisis(xn, fs);
+      out[e.key]![lv] = ((h.statSebelum.hrRata - acuan).abs(), (h.stat.hrRata - acuan).abs());
+      kemajuan?.call(++k / (3 * level.length));
+      await Future<void>.delayed(Duration.zero);
+    }
+  }
+  return out;
+}
+
 HasilAnalisis analisis(List<double> x, double fs, {Map<String, Cdae> model = const {}, Mtb? mtb}) {
   final y = filterZaskia(x, fs);
   final art = deteksiArtefak(x, fs);
