@@ -13,3 +13,4 @@ flutter:
   assets:
     - assets/model/
     - contoh/
+    - assets/uji_level_noise.json

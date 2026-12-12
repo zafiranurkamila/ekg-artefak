@@ -47,13 +47,17 @@ class _LayarState extends State<Layar> {
   final Map<String, Cdae> _model = {};
   Mtb? _mtb; // model multitask: klasifikasi jenis noise
   bool _pakaiModel = false;
-  bool _lihatMentah = false; // pratinjau: sebelum (mentah) atau sesudah dibersihkan
+  bool _lihatMentah = false;
+  Map<String, dynamic>? _ujiNoise; // hasil tools/uji_level_noise.py // pratinjau: sebelum (mentah) atau sesudah dibersihkan
 
   @override
   void initState() {
     super.initState();
     _h = analisis(_x, _fs);
     _muatModel();
+    rootBundle.loadString('assets/uji_level_noise.json').then((s) {
+      if (mounted) setState(() => _ujiNoise = jsonDecode(s) as Map<String, dynamic>);
+    }).catchError((_) {});
   }
 
   Future<void> _muatModel() async {
@@ -314,6 +318,55 @@ class _LayarState extends State<Layar> {
     );
   }
 
+  /// Pengaruh level noise terhadap galat heart rate rata-rata (bpm), tanpa vs dengan pembersihan.
+  Widget _ujiLevelNoise() {
+    final u = _ujiNoise!;
+    final galat = u['galat_rata_abs'] as Map<String, dynamic>;
+    final level = (u['level_db'] as List).map((e) => '$e').toList();
+    String sel(String j, String l, String mode) =>
+        ((galat[j][l][mode]['hr_rata'] as num).toDouble()).toStringAsFixed(1).replaceAll('.', ',');
+    const gaya = TextStyle(fontSize: 12.5, color: tinta);
+    const tebal = TextStyle(fontSize: 12.5, color: hijauGelap, fontWeight: FontWeight.w700);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(18, 16, 18, 14),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(28)),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        const Text('Pengaruh level noise', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: hijauGelap)),
+        const SizedBox(height: 4),
+        Text('Galat heart rate rata-rata (bpm) terhadap anotasi, ${(u['rekaman'] as List).length} rekaman INCART. '
+            'Angka kiri tanpa pembersihan, kanan setelah artefak dibuang.',
+            style: const TextStyle(color: redup, fontSize: 12, height: 1.4)),
+        const SizedBox(height: 12),
+        Table(
+          columnWidths: const {0: FlexColumnWidth(1.1)},
+          children: [
+            TableRow(children: [
+              const Padding(padding: EdgeInsets.only(bottom: 8), child: Text('SNR', style: tebal)),
+              for (final j in ['BW', 'MA', 'EM']) Text(j, style: tebal, textAlign: TextAlign.center),
+            ]),
+            for (final l in level)
+              TableRow(children: [
+                Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Text('$l dB', style: gaya)),
+                for (final j in ['bw', 'ma', 'em'])
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Text.rich(
+                      TextSpan(children: [
+                        TextSpan(text: sel(j, l, 'tanpa'), style: const TextStyle(color: Color(0xFFC62828))),
+                        const TextSpan(text: ' → '),
+                        TextSpan(text: sel(j, l, 'dengan'), style: const TextStyle(color: zaitun, fontWeight: FontWeight.w700)),
+                      ]),
+                      style: gaya,
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+              ]),
+          ],
+        ),
+      ]),
+    );
+  }
+
   Widget _beranda() {
     // Sebelum: artefak ikut dihitung; Sesudah: segmen artefak dibuang
     final s = _lihatMentah ? _h.statSebelum : _h.stat;
@@ -504,6 +557,7 @@ class _LayarState extends State<Layar> {
       const SizedBox(height: 26),
 
       // detail
+      if (_ujiNoise != null) ...[_ujiLevelNoise(), const SizedBox(height: 26)],
       const Text('Detail pemeriksaan', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: hijauGelap)),
       const SizedBox(height: 12),
       _Baris('Rata-rata detak jantung', '${s.hrRata.round()} bpm', statusHr(s.hrRata)),
