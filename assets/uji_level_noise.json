@@ -1,0 +1,340 @@
+{
+ "rekaman": [
+  "I01",
+  "I05",
+  "I10",
+  "I20",
+  "I30"
+ ],
+ "durasi_detik": 60,
+ "jendela_noise": [
+  [
+   10,
+   16
+  ],
+  [
+   30,
+   36
+  ],
+  [
+   45,
+   51
+  ]
+ ],
+ "level_db": [
+  10,
+  5,
+  0,
+  -5,
+  -10
+ ],
+ "hr_acuan_rata": 84.59180858256858,
+ "galat_rata_abs": {
+  "bw": {
+   "10": {
+    "tanpa": {
+     "hr_rata": 3.395352066998309,
+     "hr_max": 11.882509143874085,
+     "hr_min": 23.86994521043724,
+     "takikardia_persen": 5.473066000258194,
+     "bradikardia_persen": 2.735802876245429,
+     "rr_max_ms": 970.4280155642024,
+     "total_beat": 7.4
+    },
+    "dengan": {
+     "hr_rata": 2.8316724895114986,
+     "hr_max": 20.08291049910907,
+     "hr_min": 13.086822531271926,
+     "takikardia_persen": 3.383701022832838,
+     "bradikardia_persen": 3.5595963342892345,
+     "rr_max_ms": 307.39299610894943,
+     "total_beat": 27.8
+    }
+   },
+   "5": {
+    "tanpa": {
+     "hr_rata": 7.981751199551779,
+     "hr_max": 16.74219853290887,
+     "hr_min": 26.693452342334695,
+     "takikardia_persen": 11.35869088140044,
+     "bradikardia_persen": 8.454827821787978,
+     "rr_max_ms": 1698.8326848249028,
+     "total_beat": 17.4
+    },
+    "dengan": {
+     "hr_rata": 2.5091624858363475,
+     "hr_max": 20.08291049910907,
+     "hr_min": 16.499549992118368,
+     "takikardia_persen": 3.151802130221489,
+     "bradikardia_persen": 2.172531835096586,
+     "rr_max_ms": 343.9688715953308,
+     "total_beat": 28.4
+    }
+   },
+   "0": {
+    "tanpa": {
+     "hr_rata": 9.485176975643746,
+     "hr_max": 70.57838548978705,
+     "hr_min": 27.034505212278994,
+     "takikardia_persen": 19.843131705383495,
+     "bradikardia_persen": 8.290355330473318,
+     "rr_max_ms": 3294.1634241245133,
+     "total_beat": 24.6
+    },
+    "dengan": {
+     "hr_rata": 2.519921003934357,
+     "hr_max": 20.08291049910907,
+     "hr_min": 16.499549992118368,
+     "takikardia_persen": 2.696025410286525,
+     "bradikardia_persen": 2.619050511242384,
+     "rr_max_ms": 343.9688715953308,
+     "total_beat": 30.2
+    }
+   },
+   "-5": {
+    "tanpa": {
+     "hr_rata": 9.941467364950835,
+     "hr_max": 82.04066005263503,
+     "hr_min": 29.977777532357486,
+     "takikardia_persen": 20.335879200526588,
+     "bradikardia_persen": 8.986229858595781,
+     "rr_max_ms": 3621.011673151751,
+     "total_beat": 30.8
+    },
+    "dengan": {
+     "hr_rata": 3.2878579847947664,
+     "hr_max": 20.709739767401754,
+     "hr_min": 14.14305884954943,
+     "takikardia_persen": 3.6167282627968476,
+     "bradikardia_persen": 3.5887522962945555,
+     "rr_max_ms": 340.07782101167317,
+     "total_beat": 31.4
+    }
+   },
+   "-10": {
+    "tanpa": {
+     "hr_rata": 17.12813155884357,
+     "hr_max": 102.26581372451338,
+     "hr_min": 39.8002574288487,
+     "takikardia_persen": 27.23650624753328,
+     "bradikardia_persen": 16.674310505580543,
+     "rr_max_ms": 7091.82879377432,
+     "total_beat": 36.2
+    },
+    "dengan": {
+     "hr_rata": 3.2816886643666634,
+     "hr_max": 20.709739767401754,
+     "hr_min": 14.14305884954943,
+     "takikardia_persen": 3.5658808051697286,
+     "bradikardia_persen": 3.5887522962945555,
+     "rr_max_ms": 340.07782101167317,
+     "total_beat": 31.2
+    }
+   }
+  },
+  "ma": {
+   "10": {
+    "tanpa": {
+     "hr_rata": 9.370002864021597,
+     "hr_max": 84.79839830937652,
+     "hr_min": 30.1444149174862,
+     "takikardia_persen": 19.281218234915382,
+     "bradikardia_persen": 10.421415348092312,
+     "rr_max_ms": 4117.509727626459,
+     "total_beat": 24.0
+    },
+    "dengan": {
+     "hr_rata": 3.0231886054648314,
+     "hr_max": 20.08291049910907,
+     "hr_min": 14.14305884954943,
+     "takikardia_persen": 3.5753167310699596,
+     "bradikardia_persen": 1.8984813603339645,
+     "rr_max_ms": 340.07782101167317,
+     "total_beat": 29.6
+    }
+   },
+   "5": {
+    "tanpa": {
+     "hr_rata": 14.849960339684458,
+     "hr_max": 97.31373862569914,
+     "hr_min": 37.08463749580555,
+     "takikardia_persen": 26.01298033027071,
+     "bradikardia_persen": 17.06389599519388,
+     "rr_max_ms": 7671.595330739299,
+     "total_beat": 35.0
+    },
+    "dengan": {
+     "hr_rata": 3.213040526612005,
+     "hr_max": 20.709739767401754,
+     "hr_min": 14.14305884954943,
+     "takikardia_persen": 3.5753167310699596,
+     "bradikardia_persen": 3.170033084471895,
+     "rr_max_ms": 340.07782101167317,
+     "total_beat": 30.2
+    }
+   },
+   "0": {
+    "tanpa": {
+     "hr_rata": 25.109430067480055,
+     "hr_max": 94.45866739096373,
+     "hr_min": 47.431575482753075,
+     "takikardia_persen": 36.27959259106699,
+     "bradikardia_persen": 26.04619889219565,
+     "rr_max_ms": 13108.171206225681,
+     "total_beat": 45.0
+    },
+    "dengan": {
+     "hr_rata": 3.2424501599318916,
+     "hr_max": 20.709739767401754,
+     "hr_min": 14.14305884954943,
+     "takikardia_persen": 3.6689935460582506,
+     "bradikardia_persen": 3.170033084471895,
+     "rr_max_ms": 340.07782101167317,
+     "total_beat": 30.6
+    }
+   },
+   "-5": {
+    "tanpa": {
+     "hr_rata": 32.242367516908615,
+     "hr_max": 97.95051521705068,
+     "hr_min": 54.25852430428934,
+     "takikardia_persen": 46.64389060079228,
+     "bradikardia_persen": 28.933251397688927,
+     "rr_max_ms": 16154.08560311284,
+     "total_beat": 58.2
+    },
+    "dengan": {
+     "hr_rata": 2.927194668886152,
+     "hr_max": 20.709739767401754,
+     "hr_min": 18.1897748130118,
+     "takikardia_persen": 4.0515072072604355,
+     "bradikardia_persen": 2.940148027000633,
+     "rr_max_ms": 1126.8482490272374,
+     "total_beat": 30.6
+    }
+   },
+   "-10": {
+    "tanpa": {
+     "hr_rata": 37.67549781024399,
+     "hr_max": 95.09544398231525,
+     "hr_min": 54.27763557367824,
+     "takikardia_persen": 50.49199901411809,
+     "bradikardia_persen": 30.95800200939607,
+     "rr_max_ms": 16246.69260700389,
+     "total_beat": 58.0
+    },
+    "dengan": {
+     "hr_rata": 2.9580736420729337,
+     "hr_max": 20.709739767401754,
+     "hr_min": 18.1897748130118,
+     "takikardia_persen": 3.93559058929823,
+     "bradikardia_persen": 3.3588672388232936,
+     "rr_max_ms": 1126.8482490272374,
+     "total_beat": 31.0
+    }
+   }
+  },
+  "em": {
+   "10": {
+    "tanpa": {
+     "hr_rata": 15.08522737101327,
+     "hr_max": 75.79705639240731,
+     "hr_min": 32.59977693318482,
+     "takikardia_persen": 25.446786603007276,
+     "bradikardia_persen": 16.94725255181293,
+     "rr_max_ms": 5278.599221789884,
+     "total_beat": 28.6
+    },
+    "dengan": {
+     "hr_rata": 3.4291377841013455,
+     "hr_max": 20.08291049910907,
+     "hr_min": 17.076597161491918,
+     "takikardia_persen": 3.9474043291220395,
+     "bradikardia_persen": 4.0436313730469085,
+     "rr_max_ms": 422.56809338521396,
+     "total_beat": 29.8
+    }
+   },
+   "5": {
+    "tanpa": {
+     "hr_rata": 17.9879589315309,
+     "hr_max": 69.73427745788274,
+     "hr_min": 36.751829878284134,
+     "takikardia_persen": 27.581908891112363,
+     "bradikardia_persen": 19.493222223964107,
+     "rr_max_ms": 6484.824902723734,
+     "total_beat": 32.4
+    },
+    "dengan": {
+     "hr_rata": 3.057726623117051,
+     "hr_max": 20.08291049910907,
+     "hr_min": 17.108443464934044,
+     "takikardia_persen": 3.8927770485302773,
+     "bradikardia_persen": 3.4874934019322117,
+     "rr_max_ms": 396.10894941634245,
+     "total_beat": 30.2
+    }
+   },
+   "0": {
+    "tanpa": {
+     "hr_rata": 18.84325490633248,
+     "hr_max": 61.37503259387929,
+     "hr_min": 50.50042267892608,
+     "takikardia_persen": 26.655036159140046,
+     "bradikardia_persen": 33.187556063537826,
+     "rr_max_ms": 11217.120622568093,
+     "total_beat": 49.2
+    },
+    "dengan": {
+     "hr_rata": 3.4829482415327733,
+     "hr_max": 24.19961530460106,
+     "hr_min": 17.108443464934044,
+     "takikardia_persen": 4.266560970701296,
+     "bradikardia_persen": 3.4926137296331854,
+     "rr_max_ms": 396.10894941634245,
+     "total_beat": 30.4
+    }
+   },
+   "-5": {
+    "tanpa": {
+     "hr_rata": 13.850121049505827,
+     "hr_max": 56.40073043695234,
+     "hr_min": 53.75082008461777,
+     "takikardia_persen": 28.36728992236832,
+     "bradikardia_persen": 30.586923812230914,
+     "rr_max_ms": 13929.18287937743,
+     "total_beat": 58.2
+    },
+    "dengan": {
+     "hr_rata": 3.3154235321124106,
+     "hr_max": 24.856904307158604,
+     "hr_min": 18.1897748130118,
+     "takikardia_persen": 4.324731250976283,
+     "bradikardia_persen": 2.940148027000633,
+     "rr_max_ms": 1126.8482490272374,
+     "total_beat": 30.4
+    }
+   },
+   "-10": {
+    "tanpa": {
+     "hr_rata": 17.155649002277137,
+     "hr_max": 45.95581065085607,
+     "hr_min": 53.74979974735065,
+     "takikardia_persen": 25.397535039569956,
+     "bradikardia_persen": 34.60848196422385,
+     "rr_max_ms": 13925.291828793774,
+     "total_beat": 59.0
+    },
+    "dengan": {
+     "hr_rata": 2.9062264195641534,
+     "hr_max": 20.08291049910907,
+     "hr_min": 18.1897748130118,
+     "takikardia_persen": 4.0515072072604355,
+     "bradikardia_persen": 2.940148027000633,
+     "rr_max_ms": 1126.8482490272374,
+     "total_beat": 30.6
+    }
+   }
+  }
+ }
+}
