@@ -333,36 +333,33 @@ class _LayarState extends State<Layar> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         const Text('Pengaruh level noise', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: hijauGelap)),
         const SizedBox(height: 4),
-        Text('Galat heart rate rata-rata (bpm) terhadap anotasi, ${(u['rekaman'] as List).length} rekaman INCART. '
-            'Angka kiri tanpa pembersihan, kanan setelah artefak dibuang.',
+        Text('Galat heart rate rata-rata (bpm) terhadap anotasi, ${(u['rekaman'] as List).length} rekaman INCART.',
             style: const TextStyle(color: redup, fontSize: 12, height: 1.4)),
-        const SizedBox(height: 12),
-        Table(
-          columnWidths: const {0: FlexColumnWidth(1.1)},
-          children: [
-            TableRow(children: [
-              const Padding(padding: EdgeInsets.only(bottom: 8), child: Text('SNR', style: tebal)),
-              for (final j in ['BW', 'MA', 'EM']) Text(j, style: tebal, textAlign: TextAlign.center),
-            ]),
-            for (final l in level)
+        for (final (judul, mode, warna) in const [
+          ('Tanpa pembersihan', 'tanpa', Color(0xFFC62828)),
+          ('Setelah artefak dibuang', 'dengan', zaitun),
+        ]) ...[
+          const SizedBox(height: 14),
+          Text(judul, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: warna)),
+          const SizedBox(height: 6),
+          Table(
+            children: [
               TableRow(children: [
-                Padding(padding: const EdgeInsets.symmetric(vertical: 6), child: Text('$l dB', style: gaya)),
-                for (final j in ['bw', 'ma', 'em'])
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 6),
-                    child: Text.rich(
-                      TextSpan(children: [
-                        TextSpan(text: sel(j, l, 'tanpa'), style: const TextStyle(color: Color(0xFFC62828))),
-                        const TextSpan(text: ' → '),
-                        TextSpan(text: sel(j, l, 'dengan'), style: const TextStyle(color: zaitun, fontWeight: FontWeight.w700)),
-                      ]),
-                      style: gaya,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
+                const Padding(padding: EdgeInsets.only(bottom: 6), child: Text('SNR', style: tebal)),
+                for (final j in ['BW', 'MA', 'EM']) Text(j, style: tebal, textAlign: TextAlign.center),
               ]),
-          ],
-        ),
+              for (final l in level)
+                TableRow(children: [
+                  Padding(padding: const EdgeInsets.symmetric(vertical: 5), child: Text('$l dB', style: gaya)),
+                  for (final j in ['bw', 'ma', 'em'])
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 5),
+                      child: Text(sel(j, l, mode), style: gaya.copyWith(color: warna), textAlign: TextAlign.center),
+                    ),
+                ]),
+            ],
+          ),
+        ],
       ]),
     );
   }
